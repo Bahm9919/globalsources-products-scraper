@@ -5,71 +5,100 @@
 [![Python](https://img.shields.io/badge/python-3.10+-blue)](https://www.python.org/)
 [![B2B Scraping](https://img.shields.io/badge/purpose-b2b--scraping-orange)](#)
 
-**Extract GlobalSources product listings with MOQ, lead time, pricing, specifications, and supplier details.** Perfect for product sourcing and import/export research.
+**Find profitable, low-MOQ products from verified manufacturers on GlobalSources.com.** Filter by MOQ, price, lead time & supplier verification to identify winning products for dropshipping and Amazon FBA.
 
 ---
 
 ## What is GlobalSources Products Scraper?
 
-**GlobalSources Products Scraper** is a comprehensive tool for extracting **product data from GlobalSources.com**. Unlike other B2B marketplaces, GlobalSources focuses on verified suppliers and export-ready products. Retrieve detailed product information including prices, minimum order quantities, lead times, specifications, high-quality images, and verified supplier details. Ideal for serious product sourcing and international trade.
+**GlobalSources Products Scraper** is a specialized tool for extracting **product data from GlobalSources.com**, the world's leading B2B platform with 10M+ verified suppliers. Stop wasting hours on manual supplier research - this high-speed scraper finds profitable products with verified suppliers, low MOQ options, and fast lead times perfect for dropshipping and Amazon FBA. Extract pricing, MOQ, lead times, and supplier verification data.
 
 ## Why Use GlobalSources Products Scraper?
 
 ### Business Use Cases:
-- **Product Sourcing** - Find verified products from established exporters
-- **Price Comparison** - Compare prices across verified suppliers
-- **Import/Export Research** - Research products for international trade
-- **Dropshipping** - Find products with reasonable MOQ for dropshipping
-- **Product Database** - Build comprehensive product catalogs
-- **Supplier Discovery** - Find products and connect with their suppliers
+- **New Dropshippers** - Testing products with MOQ ≤ 50
+- **Amazon FBA Sellers** - Needing suppliers with lead times < 30 days
+- **Private Label Brands** - Searching for manufacturers (not traders)
+- **Product Researchers** - Validating supplier claims before ordering samples
+- **Profit Hunters** - Calculating real landed costs before committing
 
-## How to Scrape GlobalSources Products
+This scraper extracts the EXACT data points you need:
+
+| Your Need | What We Extract | Why It Matters |
+|-----------|----------------|----------------|
+| **Low MOQ** | `min_order` field | Find suppliers with MOQ as low as 1 |
+| **Fast Shipping** | `lead_time_days` | Identify suppliers with fast fulfillment |
+| **Verified Suppliers** | `verification_level` | Choose trustworthy suppliers (6-level system) |
+| **Profit Calculations** | `price`, `fob_min` - `fob_max` | Get base product pricing |
+| **Private Label Ready** | Supplier business types | Find manufacturers for custom branding |
+
+## How to Find Winning Products
 
 1. **Open the [GlobalSources Products Scraper on Apify](https://apify.com/devcake/globalsources-products-scraper)**
-2. **Enter search keywords** or product category URLs
-3. **Configure options** (max products, include supplier data)
-4. **Click "Start"** and wait for extraction
-5. **Download data** with MOQ, lead time, and pricing
+2. **Enter search keywords** (e.g., "wireless headphones", "phone case")
+3. **Set filters** (optional) - Business type, location, verification level, MOQ, lead time
+4. **Set max pages** (default: 2, 80 products/page)
+5. **Click "Start"** and download your data
 
-**Pro Tip**: GlobalSources products are typically export-ready with verified suppliers. Combine with Supplier Scraper to get complete supplier profiles.
+**Pro Tip**: Filter by business types "Manufacturer" and "Exporter" to find direct sources, and use verification level 3+ for reliable suppliers.
 
 ## Features
 
-✅ **Product Prices** - Extract FOB prices and price ranges
-
-✅ **MOQ Data** - Get minimum order quantities for planning
-
-✅ **Lead Time** - Extract production and delivery lead times
-
-✅ **Product Specs** - Retrieve detailed specifications
-
-✅ **High-Res Images** - Extract multiple product image URLs
-
-✅ **Supplier Info** - Get verified supplier details with each product
-
-✅ **Export Status** - See export history and target markets
-
-✅ **Bulk Extraction** - Scrape thousands of products efficiently
+- **Product Fields** - Product ID, name, URL, image, price range, MOQ, lead time, FOB port, model number
+- **Supplier Fields** - Name, location, verification level, business type, certifications, years on platform
+- **Verification Flags** - `verified_manufacturer` (vmFlag), `verified_supplier` (vsFlag), `assessed_company` (acFlag)
+- **Filter Options** - Filter by business type, location, MOQ, lead time, verification level, FOB price
 
 ## Pricing
 
-| Plan | Price | Results |
-|------|-------|---------|
-| Pay-per-event | **$0.005** | 1 product listing |
-| Bulk | Custom | Millions of products |
+**Pay-per-event pricing** for maximum cost efficiency:
 
-**Try it free** with Apify's trial credits!
+| Event | Price |
+|-------|-------|
+| **Actor Start** | $0.01 |
+| **Per Supplier** | $0.005 |
 
-## Input Example
+### Cost Examples
+- Extract 100 suppliers: $0.51
+- Extract 500 suppliers: $2.51
+- Extract 1,000 suppliers: $5.01
 
+## Input
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `keywords` | array | ✅ Yes | Product keywords to search |
+| `businessTypes` | array | No | Filter by supplier type (Manufacturer, Exporter, etc.) |
+| `supplierLocations` | array | No | Filter by location (China, Hong Kong, etc.) |
+| `verifiedManufacturerOnly` | boolean | No | Only verified manufacturers |
+| `minMoq` | integer | No | Minimum order quantity filter |
+| `maxLeadTime` | integer | No | Max production lead time (days) |
+| `minVerificationLevel` | integer | No | Min verification (0-6, 3+ recommended) |
+| `fobPriceMin` | number | No | Minimum FOB price in USD |
+| `fobPriceMax` | number | No | Maximum FOB price in USD |
+| `maxPagesPerKeyword` | integer | No | Pages per keyword (80 products/page, default: 2) |
+| `proxyConfiguration` | object | No | Proxy configuration (Apify Proxy recommended) |
+
+### Input Examples
+
+**Find Chinese Manufacturers:**
 ```json
 {
-  "searchQueries": ["wireless earbuds", "smart watch"],
-  "maxItems": 500,
-  "includeSupplierData": true,
-  "proxy": {
-    "useApifyProxy": true
-  }
+  "keywords": ["electronics"],
+  "businessTypes": ["Manufacturer"],
+  "supplierLocations": ["China"],
+  "minMoq": 500
+}
+```
+
+**Find Verified Exporters with Fast Production:**
+```json
+{
+  "keywords": ["wireless headphones"],
+  "businessTypes": ["Exporter"],
+  "supplierLocations": ["China"],
+  "verifiedManufacturerOnly": true,
+  "maxLeadTime": 21
 }
 ```
 
@@ -77,40 +106,38 @@
 
 ```json
 {
-  "productId": "1234567890123",
-  "title": "TWS Wireless Bluetooth Earbuds 5.0",
-  "priceRange": "$3.50 - $6.50",
-  "fobPrice": "$3.50 - $6.50 / Piece",
-  "minOrderQuantity": "100 Pieces",
-  "leadTime": "7-15 days",
+  "product_id": "1234567890",
+  "product_name": "Wireless Bluetooth Headphones",
+  "product_url": "https://www.globalsources.com/...",
+  "image_url": "https://p.globalsources.com/...",
+  "price": "US $28.50 - 29.50",
+  "min_order": "500 Units",
+  "lead_time_days": 25,
+  "fob_port": "Shenzhen",
+  "model_number": "BT-500",
   "supplier": {
-    "name": "Shenzhen Electronics Co.",
-    "isVerified": true,
-    "supplierId": "6000000000000"
+    "name": "Shenzhen Tech Co., Ltd",
+    "location": "China",
+    "verification_level": 5,
+    "business_type": ["Manufacturer", "Exporter"],
+    "certifications": "ISO 9001:2015",
+    "years_on_platform": "8"
   },
-  "specifications": {
-    "Bluetooth Version": "5.0",
-    "Battery Life": "5 hours",
-    "Charging Port": "USB-C",
-    "Waterproof Rating": "IPX4"
-  },
-  "images": [
-    "https://img.globalsources.com/...",
-    "https://img.globalsources.com/..."
-  ],
-  "productUrl": "https://www.globalsources.com/...",
-  "port": "Shenzhen",
-  "paymentTerms": "L/C, T/T, Western Union"
+  "verification_flags": {
+    "verified_manufacturer": true,
+    "verified_supplier": true,
+    "assessed_company": false
+  }
 }
 ```
 
 ## Related Actors
 
-| Actor | Description |
-|-------|-------------|
-| [GlobalSources Supplier Scraper](https://github.com/Bahm9919/globalsources-supplier-scraper) | Extract 6-level verified suppliers |
-| [Alibaba Products Scraper](https://github.com/Bahm9919/alibaba-products-scraper) | Scrape Alibaba product listings |
-| [Alibaba Supplier Scraper](https://github.com/Bahm9919/alibaba-supplier-scraper) | Extract supplier profiles with Gold status |
+| Actor | Description | Pricing |
+|-------|-------------|---------|
+| [Alibaba Products Scraper](https://github.com/devcake/alibaba-products-scraper) | Find profitable products with low MOQ | $0.005/supplier |
+| [Alibaba Supplier Scraper](https://github.com/devcake/alibaba-supplier-scraper) | Find verified suppliers & manufacturers | $0.005/supplier |
+| [GlobalSources Supplier Scraper](https://github.com/devcake/globalsources-supplier-scraper) | 6-level verification data | $0.005/supplier |
 
 ## FAQ
 
@@ -120,20 +147,20 @@ Lead time is the time from order placement to shipment. This is crucial for inve
 ### How is GlobalSources different from Alibaba?
 GlobalSources focuses on verified suppliers and export-ready products. Products listed are typically from established exporters rather than small manufacturers.
 
-### Can I get product images?
-Yes! The scraper extracts multiple high-resolution image URLs for each product.
-
-### What payment terms are available?
-The scraper extracts payment terms like L/C (Letter of Credit), T/T (Wire Transfer), Western Union, and others offered by suppliers.
-
 ### What is FOB price?
 FOB (Free On Board) price includes the cost of goods and transportation to the port of shipment. It's a standard pricing term in international trade.
+
+### What is 6-level verification?
+GlobalSources uses a 1-6 verification system. Level 6 is the highest (comprehensive on-site inspection), while level 0 includes all suppliers.
+
+### Can I get product images?
+Yes! The scraper extracts high-quality product image URLs for each product.
 
 ## Get it on Apify
 
 [![Run on Apify](https://img.shields.io/badge/Run_on-Apify-informational?style=for-the-badge&logo=apify)](https://apify.com/devcake/globalsources-products-scraper)
 
-**Start scraping GlobalSources products in minutes!**
+**Start finding winning products in minutes!**
 
 ---
 
@@ -141,12 +168,17 @@ FOB (Free On Board) price includes the cost of goods and transportation to the p
 
 Check out my other scraping tools:
 
-- [Pinterest Search Scraper](https://github.com/Bahm9919/pinterest-search-scraper)
-- [Pinterest Board Scraper](https://github.com/Bahm9919/pinterest-board-scraper)
-- [AlternativeTo Data Scraper](https://github.com/Bahm9919/alternativeto-data-scraper)
+### Pinterest Suite
+- [Pinterest Search Scraper](https://github.com/devcake/pinterest-search-scraper) - Search Pinterest by keywords
+- [Pinterest Board Scraper](https://github.com/devcake/pinterest-board-scraper) - Download complete boards
+- [Pinterest Profile Scraper](https://github.com/devcake/pinterest-profile-scraper) - Extract user profiles with emails
+- [Pinterest Pin Scraper](https://github.com/devcake/pinterest-pin-scraper) - Scrape pins with product data
+
+### Other Tools
+- [AlternativeTo Data Scraper](https://github.com/devcake/alternativeto-data-scraper) - Extract software alternatives with license filters
 
 ---
 
 **License**: MIT | **Author**: [@devcake](https://apify.com/u/devcake)
 
-[![GitHub stars](https://img.shields.io/github/stars/Bahm9919/globalsources-products-scraper?style=social)](https://github.com/Bahm9919/globalsources-products-scraper)
+[![GitHub stars](https://img.shields.io/github/stars/devcake/globalsources-products-scraper?style=social)](https://github.com/devcake/globalsources-products-scraper)
