@@ -139,7 +139,7 @@ This scraper extracts the EXACT data points you need:
 | [Alibaba Supplier Scraper](https://github.com/devcake/alibaba-supplier-scraper) | Find verified suppliers & manufacturers | $0.005/supplier |
 | [GlobalSources Supplier Scraper](https://github.com/devcake/globalsources-supplier-scraper) | 6-level verification data | $0.005/supplier |
 | [1688.com Products Scraper](https://github.com/devcake/1688-com-products-scraper) | Find profitable products with low MOQ | $0.005/supplier |
-[ [1688.com Supplier Scraper](https://github.com/devcake/devcake/1688-com-supplier-scraper) | Find verified suppliers | $0.005/supplier |
+| [1688.com Supplier Scraper](https://github.com/devcake/devcake/1688-com-supplier-scraper) | Find verified suppliers | $0.005/supplier |
 
 ## FAQ
 
